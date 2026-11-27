@@ -1,0 +1,9 @@
+# Настройки игры
+player_health = 100;
+player_speed = 5;
+inventory = ['sword', 'shield', 'potion'];
+
+stats = {
+    attack = 10;
+    defense = ^(+ defense 5);
+};

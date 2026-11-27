@@ -1,0 +1,4 @@
+# Сервер
+let max_connections = 100;
+port = 8080;
+hosts = ['localhost', '127.0.0.1'];

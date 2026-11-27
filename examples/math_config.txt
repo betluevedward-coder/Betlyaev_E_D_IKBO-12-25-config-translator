@@ -1,0 +1,5 @@
+# Математика
+let base = 10;
+let result = ^(+ base 20);
+unsorted = [10, 2, 5, 1];
+sorted_data = ^(sort unsorted);

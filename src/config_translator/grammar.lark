@@ -1,0 +1,29 @@
+start: statement*
+
+?statement: let_decl | assign_decl
+let_decl: "let" NAME "=" value ";"
+assign_decl: NAME "=" value ";"
+
+?value: number | string | array | dict | expr
+array: "[" [value ("," value)*] "]"
+dict: "{" statement* "}"
+expr: "^(" expr_inner ")"
+
+expr_inner: PLUS NAME number | SORT NAME
+PLUS: "+"
+SORT: "sort"
+
+number: SIGNED_INT
+string: STRING
+
+NAME: /[a-zA-Z]+/
+SIGNED_INT: /[+-]?[0-9]+/
+STRING: /'[^']*'/
+
+COMMENT: /#[^\n]*/
+MULT_COMMENT: /#\|(?s:.)*?\|#/
+
+%import common.WS
+%ignore WS
+%ignore COMMENT
+%ignore MULT_COMMENT
